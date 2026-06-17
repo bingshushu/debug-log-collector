@@ -1,0 +1,12 @@
+services:
+  debug-log-collector:
+    build: .
+    ports:
+      - "127.0.0.1:7242:7242"
+    volumes:
+      - /Users/sen/Documents:/data/documents:rw
+    environment:
+      HOST_ROOT: /Users/sen/Documents
+      MOUNT_ROOT: /data/documents
+      PORT: "7242"
+    restart: unless-stopped
