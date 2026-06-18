@@ -9,6 +9,12 @@
 curl http://127.0.0.1:7242/health
 ```
 
+同一局域网内的手机或其它设备可直接访问宿主机 IP，例如：
+
+```bash
+curl http://<this-mac-lan-ip>:7242/health
+```
+
 停止：
 
 ```bash
@@ -63,6 +69,8 @@ import 'dart:convert'; import 'package:http/http.dart' as http;
 http.post(Uri.parse('http://127.0.0.1:7242/log'),headers:{'Content-Type':'application/json'},body:jsonEncode({'projectRoot':'/ABS/PATH/TO/PROJECT','message':'[DEBUG H1] key=$value'}));
 // #endregion DEBUG
 ```
+
+物理手机调试时，`127.0.0.1` 指向手机自身；请改用宿主机局域网 IP，例如 `http://<this-mac-lan-ip>:7242/log`。
 
 ## Clear Log Before Reproduction
 
